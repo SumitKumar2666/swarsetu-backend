@@ -14,8 +14,8 @@ import { ConfigModule } from '@nestjs/config';
     UserModule,
     PassportModule,
     JwtModule.register({
-      secret: process.env.JWT_SECRET,
-      signOptions: { expiresIn: '60s' },
+      secret: process.env.JWT_SECRET || 'default-secret-key-change-in-production',
+      signOptions: { expiresIn: '7d' },
     }),
   ],
   controllers: [AuthController],

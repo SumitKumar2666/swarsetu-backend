@@ -9,10 +9,19 @@ export class User extends Document {
   name: string;
 
   @Prop({ type: String, required: true, unique: true })
+  username: string;
+
+  @Prop({ type: String, required: true, unique: true })
   email: string;
 
-  @Prop({ type: String, default: false, required: true })
+  @Prop({ type: String, required: true })
   password: string;
+
+  @Prop({ type: String, default: 'en' })
+  preferredLanguage: string;
+
+  @Prop({ type: String, enum: ['online', 'offline', 'busy', 'in-call'], default: 'offline' })
+  status: string;
 
   @Prop({ type: Boolean, default: false })
   isSender: boolean;
@@ -35,3 +44,4 @@ export class User extends Document {
 
 export const UserSchema = SchemaFactory.createForClass(User);
 UserSchema.index({ email: 1 });
+UserSchema.index({ username: 1 });

@@ -14,8 +14,11 @@ export class UserService {
     const hashedPassword = await bcrypt.hash(createUserDto.password, 10);
     const newUser = new this.userModel({
       name: createUserDto.name,
+      username: createUserDto.username,
       email: createUserDto.email,
       password: hashedPassword,
+      preferredLanguage: createUserDto.preferredLanguage || 'en',
+      status: 'offline',
     });
 
     return newUser.save();
@@ -29,19 +32,34 @@ export class UserService {
     return this.userModel.findById(id).exec();
   }
 
-  findAll() {
-    return `This action returns all user`;
+  async findByUsername(username: string): Promise<User | undefined> {
+    return this.userModel.findOne({ username }).exec();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  async updateStatus(userId: string, status: string): Promise<User> {
+    return this.userModel.findByIdAndUpdate(
+      userId,
+      { status },
+      { new: true }
+    ).exec();
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
+  async findAll(): Promise<User[]> {
+    return this.userModel.find().select('-password').exec();
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  async findOne(id: string): Promise<User> {
+    return this.userModel.findById(id).select('-password').exec();
+  }
+
+  async update(id: string, updateUserDto: UpdateUserDto): Promise<User> {
+    if (updateUserDto.password) {
+      updateUserDto.password = await bcrypt.hash(updateUserDto.password, 10);
+    }
+    return this.userModel.findByIdAndUpdate(id, updateUserDto, { new: true }).select('-password').exec();
+  }
+
+  async remove(id: string): Promise<User> {
+    return this.userModel.findByIdAndDelete(id).exec();
   }
 }
