@@ -9,11 +9,11 @@ export class TranslationService {
   private readonly GOOGLE_API_KEY = process.env.GOOGLE_API_KEY;
   private readonly GOOGLE_API_URL = process.env.GOOGLE_API_URL;
 
-  async speechToText(audioBase64: string): Promise<string> {
+  async speechToText(audioBase64: string, languageCode: string = 'en-US'): Promise<string> {
     const config = {
       encoding: 'LINEAR16',
       sampleRateHertz: 16000,
-      languageCode: 'en-US',
+      languageCode: languageCode,
     };
 
     const audio = {
@@ -69,19 +69,33 @@ export class TranslationService {
     }
   }
 
-  async textToSpeech(text: string): Promise<object> {
+  // Language-specific voice mappings for Cartesia.ai
+  private readonly voiceMap = {
+    'en': { model_id: 'sonic-english', voice_id: 'a0e99841-438c-4a64-b679-ae501e7d6091' },
+    'es': { model_id: 'sonic-multilingual', voice_id: 'a0e99841-438c-4a64-b679-ae501e7d6091' },
+    'fr': { model_id: 'sonic-multilingual', voice_id: 'a0e99841-438c-4a64-b679-ae501e7d6091' },
+    'de': { model_id: 'sonic-multilingual', voice_id: 'a0e99841-438c-4a64-b679-ae501e7d6091' },
+    'hi': { model_id: 'sonic-multilingual', voice_id: 'a0e99841-438c-4a64-b679-ae501e7d6091' },
+    'pt': { model_id: 'sonic-multilingual', voice_id: 'a0e99841-438c-4a64-b679-ae501e7d6091' },
+    'zh': { model_id: 'sonic-multilingual', voice_id: 'a0e99841-438c-4a64-b679-ae501e7d6091' },
+  };
+
+  async textToSpeech(text: string, languageCode: string = 'en'): Promise<object> {
+    const voiceConfig = this.voiceMap[languageCode] || this.voiceMap['en'];
+
     const data = {
       transcript: text,
-      model_id: "sonic-english",
+      model_id: voiceConfig.model_id,
       voice: {
         mode: "id",
-        id: "a0e99841-438c-4a64-b679-ae501e7d6091"
+        id: voiceConfig.voice_id
       },
       output_format: {
         container: "raw",
         encoding: "pcm_f32le",
         sample_rate: 44100
-      }
+      },
+      language: languageCode,
     };
 
     try {
@@ -101,5 +115,19 @@ export class TranslationService {
       throw new Error('Error processing text to speech');
     }
   }
-  
+
+  getSupportedLanguages() {
+    return {
+      languages: [
+        { code: 'en', name: 'English', googleCode: 'en-US' },
+        { code: 'es', name: 'Spanish', googleCode: 'es-ES' },
+        { code: 'fr', name: 'French', googleCode: 'fr-FR' },
+        { code: 'de', name: 'German', googleCode: 'de-DE' },
+        { code: 'hi', name: 'Hindi', googleCode: 'hi-IN' },
+        { code: 'pt', name: 'Portuguese', googleCode: 'pt-PT' },
+        { code: 'zh', name: 'Chinese', googleCode: 'zh-CN' },
+      ]
+    };
+  }
+
 }

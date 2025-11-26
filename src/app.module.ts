@@ -7,6 +7,8 @@ import { CoreModule } from './core/core.module';
 import { TranslationModule } from './translation/translation.module';
 import { UserModule } from './user/user.module';
 import { VoiceHandlingModule } from './voice-handling/voice-handling.module';
+import { AuthModule } from './auth/auth.module';
+import { CallModule } from './call/call.module';
 
 @Module({
   imports: [
@@ -16,9 +18,10 @@ import { VoiceHandlingModule } from './voice-handling/voice-handling.module';
     }),
     VoiceHandlingModule,
     TranslationModule,
-    // AuthModule,
+    AuthModule,
     CoreModule,
     UserModule,
+    CallModule,
   ],
   controllers: [AppController],
   providers: [AppService],
