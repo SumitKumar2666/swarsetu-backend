@@ -1,97 +1,115 @@
-<p align="center">
-  <img src="https://nestjs.com/img/logo-small.svg" width="200" alt="SwarSetu Logo" />
-</p>
+# SwarSetu App
 
-<p align="center">SwarSetu: A real-time multilingual voice communication bridge using AI-powered translation and synthesis.</p>
+A real-time voice translation Flutter application that bridges communication gaps across different languages.
 
-<p align="center">
-  <a href="https://github.com/SumitKumar2666/swarsetu-backend" target="_blank"><img src="https://img.shields.io/github/v/release/SumitKumar2666/swarsetu-backend" alt="GitHub Release" /></a>
-  <a href="https://github.com/SumitKumar2666/swarsetu-backend" target="_blank"><img src="https://img.shields.io/github/license/SumitKumar2666/swarsetu-backend" alt="License" /></a>
-  <a href="https://github.com/SumitKumar2666/swarsetu-backend" target="_blank"><img src="https://img.shields.io/github/stars/SumitKumar2666/swarsetu-backend" alt="GitHub Stars" /></a>
-  <a href="https://twitter.com/sumitkumar2666" target="_blank"><img src="https://img.shields.io/twitter/follow/sumitkumar2666.svg?style=social&label=Follow"></a>
-</p>
+## Features
 
+- User authentication (signup/login)
+- Language preference selection
+- Real-time voice calls with translation
+- WebRTC-based peer-to-peer communication
+- Support for 7 languages (English, Spanish, French, German, Hindi, Portuguese, Chinese)
+- User presence and call status
 
-## Description
+## Getting Started
 
-**SwarSetu** is a real-time voice translation platform designed to bridge communication gaps across different languages. It utilizes AI-powered tools for seamless multilingual voice communication.
+### Prerequisites
 
-### Key Features:
-- **Speech-to-Text**: Converts voice input to text using Google Speech-to-Text API.
-- **Text Translation**: Translates text between supported languages using OpenAI GPT-3.5-Turbo.
-- **Text-to-Speech**: Converts translated text back to speech using Cartesia.ai Sonic Generative Voice API.
-- **Language Support**: Currently supports German, English, Spanish, French, Japanese, Portuguese, and Chinese.
+- Flutter SDK (3.0.0 or higher)
+- Dart SDK
+- Android Studio / Xcode (for mobile development)
+- Chrome (for web development)
 
----
+### Installation
 
-## Installation
-
-Clone the repository and install dependencies:
-
+1. Clone the repository:
 ```bash
-$ git clone https://github.com/SumitKumar2666/swarsetu-backend.git
-$ cd swarsetu-backend
-$ yarn install
+git clone <your-repo-url>
+cd swarsetu-app
 ```
 
----
-
-## Running the App
-
+2. Install dependencies:
 ```bash
-# Development mode
-$ yarn start:dev
-
-# Production mode
-$ yarn start:prod
+flutter pub get
 ```
 
----
+3. Configure backend URL:
+   - Edit `lib/config/app_config.dart`
+   - Set `API_BASE_URL` and `SOCKET_URL` to your backend server
 
-## Environment Variables
-
-Create a `.env` file in the root directory and add the following variables:
-
-```env
-GOOGLE_API_KEY=<your_google_api_key>
-OPENAI_API_KEY=<your_openai_api_key>
-CARTESIA_API_KEY=<your_cartesia_api_key>
-```
-
----
-
-## Test
-
+4. Run the app:
 ```bash
-# Run unit tests
-$ yarn test
+# For web
+flutter run -d chrome
 
-# Run end-to-end tests
-$ yarn test:e2e
+# For Android
+flutter run -d android
 
-# Generate test coverage report
-$ yarn test:cov
+# For iOS
+flutter run -d ios
 ```
 
----
+## Project Structure
 
-## How It Works
+```
+lib/
+├── main.dart                 # App entry point
+├── config/
+│   └── app_config.dart       # Configuration constants
+├── models/
+│   ├── user.dart            # User model
+│   └── call_session.dart    # Call session model
+├── services/
+│   ├── api_service.dart     # HTTP API service
+│   ├── auth_service.dart    # Authentication service
+│   ├── socket_service.dart  # WebSocket service
+│   └── webrtc_service.dart  # WebRTC service
+├── providers/
+│   ├── auth_provider.dart   # Auth state management
+│   └── call_provider.dart   # Call state management
+├── screens/
+│   ├── login_screen.dart    # Login page
+│   ├── signup_screen.dart   # Signup page
+│   ├── home_screen.dart     # Home/dashboard page
+│   └── call_screen.dart     # Active call page
+└── widgets/
+    └── language_selector.dart # Language selection widget
+```
 
-1. **Voice Input**: User speaks into the microphone.
-2. **Speech-to-Text**: Voice input is converted into text using Google Speech-to-Text API.
-3. **Text Translation**: Text is translated into the target language using OpenAI GPT-3.5-Turbo.
-4. **Text-to-Speech**: Translated text is synthesized back into speech using Cartesia.ai.
+## Configuration
 
----
+### Backend Connection
 
-## Stay in Touch
+Update `lib/config/app_config.dart`:
 
-- **Author**: [Sumit Kumar](https://www.linkedin.com/in/sumitkumar-dev)
-- **GitHub**: [SumitKumar2666](https://github.com/SumitKumar2666)
-- **Twitter**: [@sumitkumar2666](https://twitter.com/sumitkumar2666)
+```dart
+static const String API_BASE_URL = 'http://your-backend-url:3000';
+static const String SOCKET_URL = 'http://your-backend-url:3000';
+```
 
----
+### Permissions
+
+The app requires the following permissions:
+- Microphone access (for voice calls)
+- Internet access (for communication)
+
+## Building for Production
+
+### Android
+```bash
+flutter build apk --release
+```
+
+### iOS
+```bash
+flutter build ios --release
+```
+
+### Web
+```bash
+flutter build web --release
+```
 
 ## License
 
-This project is [MIT licensed](LICENSE).
+This project is licensed under the MIT License.
